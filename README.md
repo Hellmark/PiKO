@@ -1,6 +1,6 @@
 # PiKO
 
-A Raspberry Pi Pico based arcade joystick: a Sanwa JLF-style lever, six buttons in two rows plus Start and Select, and a Pico 2 W as the encoder. It works as a wired USB controller (Switch-layout HID or XInput) or as a Bluetooth LE gamepad.
+A Raspberry Pi Pico based arcade joystick: a Sanwa JLF-style lever, eight Happ-style 28 mm buttons (six in two rows plus Start and Select), and a Pico 2 W as the encoder, behind a USB-C port. It works as a wired USB controller (Switch-layout HID or XInput) or as a Bluetooth LE gamepad.
 
 | Part | Where |
 | --- | --- |

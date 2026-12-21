@@ -26,7 +26,7 @@ All inputs are on the Pico's left header (USB end at the top, looking at the com
 | 18 | GND | ground chain for Start, Select and Home |
 | 19 | GP14 | Home (optional button) |
 
-One ground wire to the whole panel works just as well; the four GND pins only keep the chains short. Leave GP14 unconnected if the stick has no Home button.
+One ground wire to the whole panel works just as well; the four GND pins only keep the chains short. The case has no Home button, so GP14 stays unconnected.
 
 ## Buttons
 
@@ -53,7 +53,26 @@ The lever is the d-pad in every mode (a hat switch for the Switch and Bluetooth)
 
 ## Connecting
 
-- **Buttons:** a 30 mm or 24 mm arcade button has two tabs. Either one takes the signal wire, the other the ground chain. Sanwa buttons take 2.8 mm (.110") quick-disconnects and Seimitsu buttons 4.8 mm (.187").
+- **Buttons:** a Happ-style button's microswitch has its terminals marked COM, NO and NC. The signal wire goes on NO and the ground chain on COM; NC stays empty. The terminals take 4.8 mm (.187") quick-disconnects.
 - **Lever (Sanwa JLF):** the 5-pin harness carries ground plus one wire per direction; the JLF's small board is marked with which pin is which. Each switch closes when the lever is pushed *away* from it, which is why the tester check below matters more than any label.
 - **Pico end:** use a Pico 2 W with header pins and female Dupont (2.54 mm) crimp housings on the wires, so the Pico can be unplugged and swapped. Soldering straight to the pin holes also works.
 - **Check directions:** after wiring, open a gamepad tester (on Windows `joy.cpl`, on Linux `jstest-gtk`, or any browser gamepad tester) and push the lever each way. If two directions are swapped, swap their wires at the Pico. If the lever is mounted turned 90°, all four directions rotate: move the wires round to match.
+
+## USB-C breakout
+
+The case's USB port is a small USB-C breakout board on the back wall, not the Pico's own micro-USB socket. It needs four wires to the Pico:
+
+| Breakout pin | Pico 2 W | Where it is on the Pico |
+| --- | --- | --- |
+| VBUS | VBUS | pin 40, the corner pin next to the micro-USB end |
+| GND | GND | pin 38, or any other GND pin |
+| D+ | TP3 | test pad underneath, near the micro-USB end |
+| D− | TP2 | test pad underneath, next to TP3 |
+| CC1, CC2 | not connected | |
+
+- **CC pins:** the breakout's two 5.1 kΩ resistors (marked 512) already sit on CC1 and CC2. They tell a USB-C host to power the stick, so USB-C to USB-C cables work.
+- **Test pads:** the Pico has no header pins for its USB data lines, only test pads on its underside. Check TP2 and TP3 against the test-pad table in the Pico 2 W datasheet: swapped D+ and D− stop it working.
+- **Soldering:** use thin wire (26-30 AWG). Tin each pad, then tack the wire on quickly so the pad doesn't lift. Keep D+ and D− short and twisted loosely together. In the case they need only a few centimeters.
+- **Strain relief:** put a dab of hot glue or tape over the wires near the test pads. Those pads tear off easily if a wire gets pulled.
+- **One cable at a time:** the micro-USB socket shares VBUS with the breakout. Never plug cables into both.
+- **Testing:** hold BOOTSEL and plug a USB-C cable into the breakout. The Pico showing up as a USB drive means power and data are right. Try the plug both ways round.

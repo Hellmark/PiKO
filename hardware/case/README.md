@@ -1,76 +1,86 @@
 # PiKO case
 
-A 3D-printed case for a Sanwa JLF lever, six 30 mm buttons, Start and Select (24 mm), and the Pico 2 W. At 285 × 170 × 65 mm it is too wide for a 256 × 256 mm bed. So it is two closed boxes, each with its own base plate, bolted together through their side walls at a seam between the lever and the buttons. The seam's top edges are chamfered into a small V-groove, so the join reads as a line on purpose.
+A 3D-printed case for a Sanwa JLF lever, eight Happ-style 28 mm screw-in buttons (six in two rows, Start and Select), the Pico 2 W and a USB-C breakout board. It is one open-top body with a sloped wrist rest at the front, and a separate dark top panel screwed onto it. At 248 × 210 × 61 mm the body fits a 256 × 256 mm bed in one piece. The look follows danik's "6-Button Arcade Controller" on MakerWorld; the geometry is drawn from scratch.
 
-**First draft, not printed yet.** The JLF screw spacing in particular is an assumption: see [Check before printing](#check-before-printing).
+**Not printed yet.** Several sizes are taken from data sheets or photos rather than the real parts: see [Check before printing](#check-before-printing).
 
-![The closed case](case.png)
+![The case](case.png)
 
-| From above | Inside, base plates off |
+| From above | From the back, with the USB-C opening |
 |---|---|
-| ![From above](case_top.png) | ![Inside](case_inside.png) |
+| ![From above](case_top.png) | ![From the back](case_back.png) |
 
-![The base plates, with the Pico's standoffs](case_base.png)
-
-The yellow patches in the renders are a fault of SolidCraft's viewer on flat faces, not the parts. The exported STLs check clean: watertight, and every triangle faces outward.
+![Inside, panel off](case_inside.png)
 
 ## Files
 
 | File | What | Print |
 | --- | --- | --- |
-| `PiKO_case_left.stl` | Left box: lever, Pico side | Top face down, 138 × 170 × 62 mm |
-| `PiKO_case_right.stl` | Right box: buttons, Start, Select | Top face down, 147 × 170 × 62 mm |
-| `PiKO_case_right_home.stl` | The right box with a hole for the optional Home button | Instead of the one above |
-| `PiKO_base_left.stl` | Left base plate with the Pico standoffs | Flat, 138 × 170 × 21 mm |
-| `PiKO_base_right.stl` | Right base plate | Flat, 147 × 170 × 3 mm |
+| `PiKO_case_body.stl` | The body | Upright, open side up, 248 × 210 × 55 mm |
+| `PiKO_case_panel.stl` | The top panel | Top face down, 238 × 147 × 6 mm |
 | `PiKO_case.sc` | The SolidCraft design, with parameters | |
-| `PiKO_case.step` | All four parts, for other CAD programs | |
+| `PiKO_case.step` | Both parts, for other CAD programs | |
 
-The STLs are already laid on the face they print on. The boxes print upside down, so the top is the smooth bed side. Every hole and opening then prints without supports: the button and screw holes are in the bed layer, and the USB window's top is a 12 mm bridge.
+The STLs are already laid on the face they print on. Neither part needs supports:
+
+- **Under the wrist slope:** the inside face is angled at 50°.
+- **The ledge the panel rests on:** its underside is angled at 45°.
+- **The USB-C opening:** its top is round.
+- **The panel:** prints top face down, so the top is the smooth bed side. The recess under the stick then faces up.
 
 ## Layout
 
-Coordinates are from the lever's center, x to the right and y away from the player.
+Coordinates are in mm from the body's front left corner: x to the right, y away from the player.
 
 | Feature | Where | Size |
 | --- | --- | --- |
-| Lever shaft hole | 0, 0 | 24 mm |
-| JLF plate screws (countersunk M4, from the top) | ±42, ±20 | 84 × 40 mm pattern |
-| JLF dust-washer recess, under the top | 0, 0 | 40 mm, 1.5 mm deep |
-| Top row buttons | 98, 18 / 132, 27 / 168, 27 | 30 mm |
-| Bottom row buttons | 95, −20 / 129, −11 / 165, −11 | 30 mm |
-| Select, Start | 133, 70 / 168, 70 | 24 mm |
-| Home (optional) | 98, 70 | 24 mm |
-| Seam between the halves | x = 63 | two 3 mm walls |
-| Pico 2 W | center line x = −50, USB to the back | standoffs 18 mm tall |
+| Lever shaft hole | 50, 111 | 24 mm |
+| JLF plate recess, under the panel | centered on the lever | 57 × 99 mm, leaves 4 mm of panel |
+| JLF plate screws (countersunk M4, from the top) | 30 / 70, 69 / 153 | 40 × 84 mm pattern |
+| Top row buttons | 139, 131 / 179, 141 / 219, 141 | 28 mm |
+| Bottom row buttons | 136, 88 / 176, 98 / 216, 98 | 28 mm |
+| Select, Start | 80, 179 / 120, 179 | 28 mm |
+| Panel screws (countersunk M3) | 12, 68 / 118, 68 / 236, 68 / 12, 131 / 12, 198 / 160, 198 / 236, 198 | into posts in the body |
+| Pico 2 W | centered at 198, 175, long side left-right | standoffs 18 mm tall |
+| USB-C breakout | centered at x 200, connector against the back wall | posts 6 mm tall |
+| USB-C opening | x 200, 12.2 mm above the bottom | 13.5 × 8 mm, round ends |
 
-The buttons are a curved two-row layout like a Vewlix: the left column sits lower, and each column is 34-36 mm from the next and 38 mm between rows. The top is 3 mm, the middle of the 2-4 mm range Sanwa snap-in buttons grip. Under the lever a 2 mm pad thickens it to 5 mm, the most the JLF allows. The dust washer slides in a recess cut 1.5 mm into that pad.
+The six action buttons follow a curved two-row layout like a Vewlix. The left column sits lower, the columns are 40 mm apart so the Happ nuts clear each other, and the rows are 43 mm apart. Start and Select sit at the back, between the lever and the buttons, out of the way of the playing hand.
+
+The JLF mounting plate is turned with its long side front to back, so the lever can sit closer to the left edge. A JLF mounts through 5 mm at most, so the panel's underside is recessed to 4 mm where the plate goes.
+
+The panel rests on a 5 mm ledge around the inside of the wall top, and on seven screw posts. A wall ties the middle front post to the slope, so it isn't left standing on its own.
 
 ## Hardware
 
 | Qty | Part | For |
 | --- | --- | --- |
-| 4 | M4 × 12 flat-head (countersunk) screw + nut | JLF mounting plate, from the top |
-| 4 | M4 × 12 screw + nut + washers | Bolting the two halves together through the seam walls |
-| 8 | M3 × 10 flat-head self-tapping screw | Base plates into the corner bosses (2.5 mm pilots, 12 mm deep) |
+| 8 | Happ-style 28 mm screw-in button | Panel |
+| 1 | Sanwa JLF with JLF-P1 mounting plate | Panel |
+| 1 | USB-C breakout (6 pins: VBUS, GND, CC1, CC2, D+, D−) | Back wall |
+| 4 | M4 × 10 flat-head (countersunk) screw + nut | JLF plate, from the top |
+| 7 | M3 × 12 flat-head self-tapping screw | Panel onto the posts (2.5 mm pilots, 14 mm deep) |
 | 4 | M2 × 6 self-tapping screw | Pico onto its standoffs (1.8 mm pilots) |
-| 4+ | Stick-on rubber feet | Under the base plates |
+| 2 | M2 × 5 self-tapping screw | USB-C breakout onto its posts (1.6 mm pilots) |
+| 4 | Stick-on rubber feet | Underneath |
 
 ## Assembly
 
-1. Snap the buttons into the right box and fit the lever to the left box: its mounting plate goes up against the pad under the top, held by the four countersunk screws.
-2. Wire everything as in [docs/wiring.md](../../docs/wiring.md). The buttons' wires pass to the left box through the 60 × 30 mm passage in the seam walls.
-3. Screw the Pico onto the left base plate's standoffs, USB end to the back, with its header pins pointing down. The 18 mm standoffs leave room for Dupont plugs under it.
-4. Bolt the halves together through the four seam holes. Both boxes are still open underneath, so the nuts are easy to reach.
-5. Screw on the base plates. The micro-USB socket lines up with the window in the back wall.
+1. **Buttons and lever:** screw the buttons into the panel. Fit the lever from below, with its mounting plate in the recess, held by the four countersunk screws.
+2. **Pico wires:** solder the USB wires to the Pico first, as in [docs/wiring.md](../../docs/wiring.md#usb-c-breakout). D+ and D− go to test pads on its underside, which can't be reached once it is screwed down.
+3. **USB-C breakout:** screw it onto its two posts, connector into the opening in the back wall.
+4. **Pico:** screw it onto its four standoffs, header pins pointing down. The 18 mm standoffs leave room for Dupont plugs under it.
+5. **Wiring:** wire the buttons and lever as in [docs/wiring.md](../../docs/wiring.md).
+6. **Panel:** lay the panel on the ledge and fit the seven countersunk M3 screws.
 
 ## Check before printing
 
 | What | Why | Parameter |
 | --- | --- | --- |
-| The JLF plate's screw spacing | No source available here gave it in numbers; 84 × 40 mm is from the plate's 95 × 53 mm size and the usual pattern. Measure the plate, center to center. | `jlf_hx`, `jlf_hy` |
-| The dust washer's size | The recess assumes up to 40 mm across and 1.5 mm thick | `washer_d`, `washer_t` |
-| The Pico's USB socket height | The window is centered 23.4 mm above the case bottom: 18 mm standoffs, 1 mm board, socket center 1.4 mm above the board | `standoff_h` |
+| The Happ nut, across its widest point | The 40 mm button spacing assumes a 38 mm nut | `pitch` |
+| How far a button reaches below the panel | 52 mm is allowed, microswitch and connectors included | `H` |
+| The JLF plate's screw spacing | No source gave it in numbers; 84 × 40 mm is worked out from the plate's 95 × 53 mm size. Measure center to center. | `jlf_hx`, `jlf_hy` |
+| The USB-C breakout | Measured from a photo: holes 17 mm apart and 3.3 mm from the connector edge, connector center 3.2 mm above the board's underside | `usb_hole_sp`, `usb_hole_in`, `usb_c` |
 
 ## Parameters
 
@@ -78,18 +88,20 @@ Open `PiKO_case.sc` in SolidCraft, change a parameter and export again. The ones
 
 | Parameter | Default | What |
 | --- | --- | --- |
-| `W`, `D`, `H` | 285, 170, 65 mm | Outside size; each half has to stay within the print bed |
-| `stick_l`, `stick_f` | 75, 75 mm | Lever center from the left and front edges |
-| `seam_x` | 63 mm | Where the halves split, right of the lever |
-| `btn_x`, `btn_y` | 98, 18 mm | Top-left button; the other buttons keep their places relative to it |
-| `ss_y` | 70 mm | Start / Select / Home row |
-| `btn_d`, `small_d` | 30, 24 mm | Button holes |
-| `wall` | 3 mm | Walls and top |
-| `jlf_hx`, `jlf_hy` | 84, 40 mm | JLF plate screw spacing |
-| `home_btn` | 0 | 1 cuts the Home hole; or pick the configuration row "Home button" / "No Home button" |
-| `standoff_h`, `pico_x` | 18, −50 mm | Pico height and position; the USB window follows |
+| `W`, `D`, `H` | 248, 210, 55 mm | Body size; the panel sits on top |
+| `slope_run`, `front_h` | 58, 22 mm | Depth of the wrist slope, height of the front face under it |
+| `panel_t` | 6 mm | Panel thickness (long-stem Happ buttons take up to 19 mm) |
+| `stick_x`, `stick_y` | 50, 111 mm | Lever center |
+| `btn_dx`, `btn_dy` | 89, 20 mm | First top-row button from the lever; the others keep their places relative to it |
+| `pitch` | 40 mm | Button spacing |
+| `fn_dx`, `fn_dy` | 30, 68 mm | Select from the lever; Start is `pitch` to its right |
+| `btn_d` | 28 mm | Button holes |
+| `edge_r`, `panel_r` | 4, 2 mm | Round-over on the body's top edges and the panel's top edge |
+| `rib_t` | 6 mm | The wall tying the middle front post to the slope |
+| `usb_x`, `pico_x`, `pico_y` | 200, 198, 175 mm | Where the USB-C breakout and the Pico sit |
 
 Checked in SolidCraft (2026-12-21):
-- Hole positions and sizes match the table above.
-- The four parts don't overlap.
-- The model rebuilds with no failing features at `W` 295, `D` 180, `btn_x` 102, and at `wall` 3.5 with `home_btn` 1.
+- Every hole is where the table above puts it.
+- The body and panel don't overlap.
+- The model rebuilds with no failing features at `H` 60, `panel_t` 8, `pitch` 39, `edge_r` 3, `slope_run` 62 and `usb_x` 190.
+- Both STLs are closed meshes that lie flat on the bed.
