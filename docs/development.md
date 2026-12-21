@@ -10,6 +10,7 @@
 | `firmware/PiKO/usb_pad.cpp` | USB: Switch-layout HID via Adafruit TinyUSB, and an XInput class driver of its own |
 | `firmware/PiKO/ble_pad.cpp` | Bluetooth LE HID over GATT, straight on BTstack |
 | `tools/host_test/test.cpp` | Checks `pad.h` on a PC |
+| `hardware/case/` | SolidCraft case design (`PiKO_case.sc`), STEP, STLs and renders; see its README |
 
 ## Building
 

@@ -6,6 +6,7 @@ A Raspberry Pi Pico based arcade joystick: a Sanwa JLF-style lever, six buttons 
 | --- | --- |
 | Firmware (Arduino-Pico) | [firmware/PiKO/](firmware/PiKO/) |
 | Wiring, pin map, button layout | [docs/wiring.md](docs/wiring.md) |
+| 3D-printed case (SolidCraft) | [hardware/case/](hardware/case/) |
 | Building and development notes | [docs/development.md](docs/development.md) |
 | Changes | [changelog.md](changelog.md) |
 
