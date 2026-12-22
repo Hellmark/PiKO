@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22
+
+Two of the case's open measurements are checked against real parts, and neither changes the model. The JLF plate's screw holes are 82 × 40 mm apart, and their 8 × 5.5 mm slots take up the difference to the case's 84 × 40 mm. The buttons reach about 54 mm below the panel's top surface with switches and wires on, and the case has 58 mm. The Happ nut and the USB-C breakout's hole positions and connector height still need measuring; the breakout's listed board size of 21.6 × 12.8 mm fits.
+
 ## 2026-12-21
 
 First firmware for the Pico 2 W. It reads a lever and nine buttons (six in two rows, Start, Select and an optional Home) wired straight to GPIO pins with internal pull-ups, with an eager 5 ms debounce that adds no delay to a press. Over USB it is either a Switch-layout HID gamepad, which the Nintendo Switch and PCs both accept, or an XInput (Xbox 360) controller for Windows games. The mode is picked by holding a button while plugging in and is remembered. With no computer or console on the cable it becomes a Bluetooth LE gamepad after three seconds, or at once with Select held. Holding Start while plugging in opens the UF2 bootloader for updates. The wiring and button layout are in docs/wiring.md, and a host test checks the debouncing and the report for each mode.

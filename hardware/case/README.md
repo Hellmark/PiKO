@@ -78,9 +78,14 @@ The panel rests on a 5 mm ledge around the inside of the wall top, and on seven 
 | What | Why | Parameter |
 | --- | --- | --- |
 | The Happ nut, across its widest point | The 40 mm button spacing assumes a 38 mm nut | `pitch` |
-| How far a button reaches below the panel | 52 mm is allowed, microswitch and connectors included | `H` |
-| The JLF plate's screw spacing | No source gave it in numbers; 84 × 40 mm is worked out from the plate's 95 × 53 mm size. Measure center to center. | `jlf_hx`, `jlf_hy` |
-| The USB-C breakout | Measured from a photo: holes 17 mm apart and 3.3 mm from the connector edge, connector center 3.2 mm above the board's underside | `usb_hole_sp`, `usb_hole_in`, `usb_c` |
+| The USB-C breakout | Measured from a photo: holes 17 mm apart and 3.3 mm from the connector edge, connector center 3.2 mm above the board's underside. The board's listed size, 21.6 × 12.8 mm, fits. | `usb_hole_sp`, `usb_hole_in`, `usb_c` |
+
+Already checked against real parts (2026-12-22):
+
+| What | Measured | In the case | Parameter |
+| --- | --- | --- | --- |
+| The JLF plate's screw holes | 82 × 40 mm center to center, slots 8 × 5.5 mm with the long way along the 82 mm side | 84 × 40 mm, within the slots' travel | `jlf_hx`, `jlf_hy` |
+| Button depth, microswitch and wires included | About 54 mm from the panel's top surface | 58 mm down to the floor, 4 mm to spare | `H` |
 
 ## Parameters
 
