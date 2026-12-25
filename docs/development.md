@@ -43,4 +43,5 @@ g++ -std=c++17 -Wall -Wextra -I../../firmware/PiKO test.cpp -o test && ./test
 ## Status
 
 - Compiles (2026-12-21, Arduino-Pico 6.4.0): 473 KB flash, 96 KB RAM. Host test passes.
-- Not yet run on hardware. To check: enumeration in both USB modes on Windows, Linux and a Switch; Bluetooth pairing and reconnecting on Windows, Android and Linux; that the HORI descriptor's OUT endpoint is happy without answering.
+- Runs on a Pico 2 W (2026-12-24): enumerates on Linux in Switch HID mode, all 12 inputs show up in jstest as listed in [wiring.md](wiring.md#testing), and the wired lever's four directions are right.
+- Still to check: XInput mode on Windows and Linux; Switch HID mode on Windows and a Switch; Bluetooth pairing and reconnecting on Windows, Android and Linux; that the HORI descriptor's OUT endpoint is happy without answering.
