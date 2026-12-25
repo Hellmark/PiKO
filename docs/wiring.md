@@ -103,6 +103,7 @@ There are nine ground wires, one from each button and one from the joystick. All
 | Bottom row, 3 buttons | 13 |
 | Start and Select | 18 |
 | USB-C breakout | 38 |
+| Battery backpack, if fitted | 28 |
 
 - **Chained:** one wire runs from COM to COM along the group, then from the last button to the Pico. The buttons in the middle have two wires in one quick-disconnect.
 - **Separate wires:** twist the group's ends together with one short wire to the Pico, solder and cover with heat shrink, or use a 5-way splicing connector (Wago 221 style).
@@ -128,9 +129,19 @@ Use a gamepad tester: `jstest-gtk` on Linux, `joy.cpl` on Windows, or any browse
 | 16 | Start | button 9 |
 | 17 | Select | button 8 |
 
-Buttons 4 and 6 are the Switch's L and ZL, which PiKO doesn't have. XInput and Bluetooth number the buttons differently.
+Buttons 4 and 6 are the Switch's L and ZL, which PiKO doesn't have. XInput numbers the buttons differently.
 
-In this mode `lsusb` lists PiKO as `0f0d:0092 Hori Co., Ltd PiKO Arcade Stick`. That is expected: it uses the USB IDs of a HORI pad that the Switch accepts, and `lsusb` looks the maker up by ID.
+Over Bluetooth, jstest shows:
+
+| Input | jstest |
+| --- | --- |
+| Up / Down | axis 1, negative / positive |
+| Left / Right | axis 0, negative / positive |
+| Top left / middle / right | buttons 3 / 4 / 7 |
+| Bottom left / middle / right | buttons 0 / 1 / 9 |
+| Select / Start | buttons 10 / 11 |
+
+In the default USB mode `lsusb` lists PiKO as `0f0d:0092 Hori Co., Ltd PiKO Arcade Stick`. That is expected: it uses the USB IDs of a HORI pad that the Switch accepts, and `lsusb` looks the maker up by ID.
 
 | Problem | Likely cause |
 | --- | --- |
@@ -159,4 +170,69 @@ The case's USB port is a small USB-C breakout board on the back wall, not the Pi
 - **One cable at a time:** the micro-USB socket shares VBUS with the breakout. Never plug cables into both.
 - **Before plugging in:** with a multimeter, check that VBUS and GND aren't shorted together, and that D+ and D− aren't either.
 - **Testing:** hold BOOTSEL and plug a USB-C cable into the breakout. The Pico showing up as a USB drive means power and data are right. Try the plug both ways round.
-- **If it doesn't show up:** with no sign of power, check VBUS and GND. If the LED starts blinking slowly after about 3 seconds, PiKO has power but no data, so D+ and D− are swapped or one is loose.
+- **If it doesn't show up:** with no sign of power, check VBUS and GND. If the LED starts blinking slowly after about 3 seconds, PiKO has power but no data, so D+ and D− are swapped or one is loose. On Linux, `sudo dmesg -w | grep -i usb` shows more while plugging in:
+
+| It shows | Likely cause |
+| --- | --- |
+| Nothing | A cable that only carries power, or D+ not connected or shorted to ground. TP3 is close to the micro-USB connector's grounded metal, so look for a solder bridge there. |
+| A new low-speed USB device, then errors | D+ and D− are swapped |
+| A new full-speed USB device, then errors | D− is loose, or a joint is poor |
+| `new full-speed USB device`, then `PiKO Arcade Stick` | It works |
+
+## Battery (optional)
+
+A single-cell LiPo battery on an [Adafruit LiIon/LiPoly Backpack for Pro Trinket](https://www.adafruit.com/product/2124) runs PiKO over Bluetooth without a cable, and charges through the USB-C port. Wire the backpack separately: its pins are laid out for a Pro Trinket, so it doesn't stack on a Pico. Finish and test the USB-C breakout first.
+
+| Backpack pin | Pico 2 W |
+| --- | --- |
+| 5V | VBUS (pin 40), joined to the breakout's VBUS wire |
+| G | any GND pin, such as pin 28 |
+| BAT | through a 1N5817 Schottky diode to VSYS (pin 39) |
+
+```
+backpack BAT ────[     |▌]──── Pico pin 39 (VSYS)
+                    silver band
+```
+
+- **The diode is required.** Without it, USB power goes straight into the battery. Its silver band faces the Pico. A 1N5818 or 1N5819 works too. Cover it and its leads with heat shrink.
+- **Pin 40:** splice the backpack's 5V wire into the breakout's VBUS wire partway along, rather than reheating the joint on the Pico.
+- **Neighboring pins:** keep solder off pin 36 (3V3 output), which battery or USB power can damage, and pin 37 (3V3_EN), which turns the Pico off when it touches ground.
+- **On/off switch:** cut the thin trace between the backpack's two boxed holes and wire a switch that stays in position across them, not a momentary button. On a 6-pin on/on switch, use one middle pin and the outer pin next to it. It only disconnects the battery: PiKO still runs from USB, and the battery still charges, with it off.
+- **Battery:** a single 3.7 V LiPo with built-in protection. Check that its plug has + and − the same way round as the backpack, because brands differ.
+- **Charging:** 100 mA as it comes. Soldering the jumper on the back raises it to 500 mA, for batteries of 500 mAh or more.
+- **Where it goes:** keep the battery and the backpack away from the screw tips and from the end of the Pico opposite the micro-USB connector, where the antenna is. There is only about 4 mm under the buttons.
+
+Check with a multimeter, with USB and the battery both disconnected:
+
+| Mode | Probes | Should |
+| --- | --- | --- |
+| Diode | red on BAT, black on pin 39 | read about 0.15-0.3 V |
+| Diode | swapped | read much higher, or "OL" |
+| Continuity | pin 39 or pin 40 to GND | not beep steadily (a short chirp is normal) |
+| Continuity | pin 39 to pin 40 | not beep |
+| Continuity | the backpack's two boxed holes | beep only with the switch on |
+
+Then power it up in stages: USB alone, then the battery alone, then both. On the battery alone, the Pico's LED starts blinking slowly after about 3 seconds, while it waits for Bluetooth.
+
+### Battery level and switch position (planned)
+
+Not built yet. The firmware always reports the battery as 100%, and with USB plugged in nothing shows whether the switch is on. There are two ways to add it:
+
+| | Firmware only | Firmware and two resistors |
+| --- | --- | --- |
+| Extra parts | none | two 100 kΩ resistors |
+| Battery level over Bluetooth, on battery | yes | yes |
+| Battery level with USB plugged in | no, the Pico only sees USB power | roughly, since charging makes it read high |
+| Switch position with USB plugged in | no | yes |
+
+The resistors are the better choice. They halve the battery's voltage, because the Pico's inputs can't take more than 3.3 V:
+
+```
+backpack BAT ──[100k]──┬──[100k]── pin 33 (AGND)
+                       │
+                  pin 31 (GP26)
+```
+
+Connect them to the backpack's side of the diode, not the side with the silver band. The level would show in the computer's or phone's Bluetooth settings. It is an estimate, since voltage only roughly follows how full a battery is.
+
+The Pico's own LED can't be seen with the case closed, so a small LED in the back wall could show the state instead: on while running, blinking when the battery is low. It needs an LED, a resistor and a small hole in the case.

@@ -44,4 +44,7 @@ g++ -std=c++17 -Wall -Wextra -I../../firmware/PiKO test.cpp -o test && ./test
 
 - Compiles (2026-12-21, Arduino-Pico 6.4.0): 473 KB flash, 96 KB RAM. Host test passes.
 - Runs on a Pico 2 W (2026-12-24): enumerates on Linux in Switch HID mode, all 12 inputs show up in jstest as listed in [wiring.md](wiring.md#testing), and the wired joystick's four directions are right.
-- Still to check: XInput mode on Windows and Linux; Switch HID mode on Windows and a Switch; Bluetooth pairing and reconnecting on Windows, Android and Linux; that the HORI descriptor's OUT endpoint is happy without answering.
+- The USB-C breakout works (2026-12-25): the same enumeration through it as through the micro-USB port.
+- Bluetooth pairs with Linux (2026-12-25, BlueZ 5.88) and shows up as a gamepad with 2 axes and 16 buttons. The desktop's pairing wizard failed twice with "Page Timeout", BlueZ's general message for a failed connection. `bluetoothctl` then paired the first time, with `scan le` followed by `pair`. The cause isn't known.
+- Planned: battery level and switch position, see [wiring.md](wiring.md#battery-level-and-switch-position-planned). Without the resistors, the firmware could read VSYS on GP29, which the wireless chip also uses, so it can only be read while that chip is idle.
+- Still to check: XInput mode on Windows and Linux; Switch HID mode on Windows and a Switch; Bluetooth pairing on Windows and Android, and inputs and reconnecting over Bluetooth on all three; that the HORI descriptor's OUT endpoint is happy without answering.

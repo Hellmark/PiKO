@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25
+
+PiKO works through its USB-C port and pairs over Bluetooth with Linux. docs/wiring.md gains an optional LiPo battery on an Adafruit backpack, with the Schottky diode that keeps USB power out of the battery, an on/off switch and the checks to make before connecting it. It also has a plan for showing the battery level and the switch position, which isn't built yet. The USB-C section now explains what the Linux kernel log shows for each wiring fault, including a solder bridge at TP3 that kept the computer from seeing PiKO at all, and the testing section lists the Bluetooth button numbers.
+
 ## 2026-12-24
 
 The firmware runs on a Pico 2 W for the first time: Linux sees it as a Switch-layout gamepad, and all twelve inputs, then the wired joystick, show up where they should. docs/wiring.md now covers what came up while wiring it: which microswitch terminal is which, the joystick's five pins and how to find them on a different joystick, how to group the nine ground wires, what each input shows in jstest, and what the common wiring faults look like.
