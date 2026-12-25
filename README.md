@@ -1,6 +1,6 @@
 # PiKO
 
-A Raspberry Pi Pico based arcade joystick: a Sanwa JLF-style lever, eight Happ-style 28 mm buttons (six in two rows plus Start and Select), and a Pico 2 W as the encoder, behind a USB-C port. It works as a wired USB controller (Switch-layout HID or XInput) or as a Bluetooth LE gamepad.
+A Raspberry Pi Pico based arcade controller: a Sanwa JLF-style joystick, eight Happ-style 28 mm buttons (six in two rows plus Start and Select), and a Pico 2 W as the encoder, behind a USB-C port. It works as a wired USB controller (Switch-layout HID or XInput) or as a Bluetooth LE gamepad.
 
 | Part | Where |
 | --- | --- |
@@ -12,7 +12,7 @@ A Raspberry Pi Pico based arcade joystick: a Sanwa JLF-style lever, eight Happ-s
 
 ## Modes
 
-Hold a button while plugging the stick in to pick a mode. USB modes are remembered for the next time.
+Hold a button while plugging PiKO in to pick a mode. USB modes are remembered for the next time.
 
 | Hold while plugging in | Mode | For |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Hold a button while plugging the stick in to pick a mode. USB modes are remember
 | Start | Firmware update: the Pico shows up as a USB drive | |
 | Nothing | The last USB mode (USB HID the first time) | |
 
-With no computer or console on the cable (a phone charger or power bank), the stick switches to Bluetooth by itself after 3 seconds. Pair it as "PiKO" from the computer's or phone's Bluetooth settings; it needs no code. It reconnects to the last paired host by itself.
+With no computer or console on the cable (a phone charger or power bank), PiKO switches to Bluetooth by itself after 3 seconds. Pair it as "PiKO" from the computer's or phone's Bluetooth settings; it needs no code. It reconnects to the last paired host by itself.
 
 The Pico's LED is on while a host is connected and blinks slowly while Bluetooth waits for one.
 

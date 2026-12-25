@@ -1,6 +1,6 @@
 # Wiring
 
-Every input is a plain switch between a GPIO pin and GND. The firmware turns on the Pico's internal pull-ups, so there are no resistors or other parts: a pressed switch reads as low. Each button and each lever direction gets its own signal wire, and all the other terminals share ground wires chained from switch to switch.
+Every input is a plain switch between a GPIO pin and GND. The firmware turns on the Pico's internal pull-ups, so there are no resistors or other parts: a pressed switch reads as low. Each button and each joystick direction gets its own signal wire, and all the other terminals share ground wires chained from switch to switch.
 
 ## Pico 2 W pins
 
@@ -8,7 +8,7 @@ All inputs are on the Pico's left header (USB end at the top, looking at the com
 
 | Pico pin | GPIO | Input |
 | --- | --- | --- |
-| 3 | GND | ground chain for the lever |
+| 3 | GND | ground chain for the joystick |
 | 4 | GP2 | Up |
 | 5 | GP3 | Down |
 | 6 | GP4 | Left |
@@ -34,7 +34,7 @@ As seen from the player:
 
 ```
             Top row:     [ L ] [ M ] [ R ]
-Lever       Bottom row:  [ L ] [ M ] [ R ]
+Joystick    Bottom row:  [ L ] [ M ] [ R ]
 ```
 
 | Panel button | XInput | Switch | Bluetooth (Android/Linux name) |
@@ -49,11 +49,11 @@ Lever       Bottom row:  [ L ] [ M ] [ R ]
 | Select | Back | − | Select (button 11) |
 | Home | Guide | Home | Home (button 13) |
 
-The lever is the d-pad in every mode (a hat switch for the Switch and Bluetooth).
+The joystick is the d-pad in every mode (a hat switch for the Switch and Bluetooth).
 
 ## Connecting
 
-Wire in stages and test each one over the Pico's own micro-USB port, leaving the USB-C breakout for last: the bare Pico first, then the buttons, then the lever. The numbers to expect are under [Testing](#testing).
+Wire in stages and test each one over the Pico's own micro-USB port, leaving the USB-C breakout for last: the bare Pico first, then the buttons, then the joystick. The numbers to expect are under [Testing](#testing).
 
 ### Pico end
 
@@ -74,11 +74,11 @@ A Happ-style button's microswitch has three terminals. They take 4.8 mm (.187") 
 
 If the markings are hard to read, use a multimeter on continuity: the pair that beeps only while the button is held is COM and NO. The panel is mirrored when working on it from behind, so label the Pico end of each wire.
 
-### Lever
+### Joystick
 
-The lever has five pins: one ground shared by all four directions, and one pin per direction. The lever this was first built with, from one end of its connector:
+The joystick has five pins: one ground shared by all four directions, and one pin per direction. The joystick this was first built with, from one end of its connector:
 
-| Lever pin | Input | Pico pin |
+| Joystick pin | Input | Pico pin |
 | --- | --- | --- |
 | 1 | Ground | 3 |
 | 2 | Left | 6 |
@@ -86,26 +86,26 @@ The lever has five pins: one ground shared by all four directions, and one pin p
 | 4 | Down | 5 |
 | 5 | Up | 4 |
 
-Another lever, or the same one turned another way in the panel, can have a different order, so check rather than trusting the table or the wire colors:
+Another joystick, or the same one turned another way in the panel, can have a different order, so check rather than trusting the table or the wire colors:
 
-- **Ground:** normally one of the two end pins. With a multimeter on continuity, it beeps with exactly one other pin for each direction the lever is held, a different one each time.
-- **Directions:** connect the other four pins to Pico pins 4-7 in any order, push the lever each way and look at the tester. Move the wire of any direction that shows up as another one.
+- **Ground:** normally one of the two end pins. With a multimeter on continuity, it beeps with exactly one other pin for each direction the joystick is held, a different one each time.
+- **Directions:** connect the other four pins to Pico pins 4-7 in any order, push the joystick each way and look at the tester. Move the wire of any direction that shows up as another one.
 - **Only one direction works:** the wrong pin is connected as ground.
 
 ### Grounds
 
-There are nine ground wires, one from each button and one from the lever. All the Pico's GND pins are connected inside, so any of them will do. Grouping them keeps a loose joint from taking out the whole stick:
+There are nine ground wires, one from each button and one from the joystick. All the Pico's GND pins are connected inside, so any of them will do. Grouping them keeps a loose joint from taking out every input at once:
 
 | Grounds | Pico pin |
 | --- | --- |
-| Lever | 3 |
+| Joystick | 3 |
 | Top row, 3 buttons | 8 |
 | Bottom row, 3 buttons | 13 |
 | Start and Select | 18 |
 | USB-C breakout | 38 |
 
 - **Chained:** one wire runs from COM to COM along the group, then from the last button to the Pico. The buttons in the middle have two wires in one quick-disconnect.
-- **Separate wires:** twist the group's ends together with one short wire to the Pico, solder and cover with heat shrink, or use a 5-way lever connector (Wago 221 style).
+- **Separate wires:** twist the group's ends together with one short wire to the Pico, solder and cover with heat shrink, or use a 5-way splicing connector (Wago 221 style).
 
 The current is well under 1 mA in total, so thin wire is plenty.
 
@@ -128,9 +128,9 @@ Use a gamepad tester: `jstest-gtk` on Linux, `joy.cpl` on Windows, or any browse
 | 16 | Start | button 9 |
 | 17 | Select | button 8 |
 
-Buttons 4 and 6 are the Switch's L and ZL, which the stick doesn't have. XInput and Bluetooth number the buttons differently.
+Buttons 4 and 6 are the Switch's L and ZL, which PiKO doesn't have. XInput and Bluetooth number the buttons differently.
 
-In this mode `lsusb` lists the stick as `0f0d:0092 Hori Co., Ltd PiKO Arcade Stick`. That is expected: it uses the USB IDs of a HORI pad that the Switch accepts, and `lsusb` looks the maker up by ID.
+In this mode `lsusb` lists PiKO as `0f0d:0092 Hori Co., Ltd PiKO Arcade Stick`. That is expected: it uses the USB IDs of a HORI pad that the Switch accepts, and `lsusb` looks the maker up by ID.
 
 | Problem | Likely cause |
 | --- | --- |
@@ -152,11 +152,11 @@ The case's USB port is a small USB-C breakout board on the back wall, not the Pi
 | D− | TP2 | test pad underneath, next to TP3 |
 | CC1, CC2 | not connected | |
 
-- **CC pins:** the breakout's two 5.1 kΩ resistors (marked 512) already sit on CC1 and CC2. They tell a USB-C host to power the stick, so USB-C to USB-C cables work.
+- **CC pins:** the breakout's two 5.1 kΩ resistors (marked 512) already sit on CC1 and CC2. They tell a USB-C host to power PiKO, so USB-C to USB-C cables work.
 - **Test pads:** the Pico has no header pins for its USB data lines, only test pads on its underside. Check TP2 and TP3 against the test-pad table in the Pico 2 W datasheet: swapped D+ and D− stop it working.
 - **Soldering:** use thin wire (26-30 AWG). Tin each pad, then tack the wire on quickly so the pad doesn't lift. Keep D+ and D− short and twisted loosely together. In the case they need only a few centimeters.
 - **Strain relief:** put a dab of hot glue or tape over the wires near the test pads. Those pads tear off easily if a wire gets pulled.
 - **One cable at a time:** the micro-USB socket shares VBUS with the breakout. Never plug cables into both.
 - **Before plugging in:** with a multimeter, check that VBUS and GND aren't shorted together, and that D+ and D− aren't either.
 - **Testing:** hold BOOTSEL and plug a USB-C cable into the breakout. The Pico showing up as a USB drive means power and data are right. Try the plug both ways round.
-- **If it doesn't show up:** with no sign of power, check VBUS and GND. If the LED starts blinking slowly after about 3 seconds, the stick has power but no data, so D+ and D− are swapped or one is loose.
+- **If it doesn't show up:** with no sign of power, check VBUS and GND. If the LED starts blinking slowly after about 3 seconds, PiKO has power but no data, so D+ and D− are swapped or one is loose.

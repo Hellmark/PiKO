@@ -18,8 +18,8 @@ typedef uint16_t PadState;              // bit n set = input n pressed
 
 static inline bool padHas(PadState s, PadBit b) { return (s >> b) & 1u; }
 
-// Hat switch value for the stick: 0 = up, then clockwise in 45 degree steps, 8 = centered.
-// A lever can't press opposite switches together, but if a worn one does they cancel out.
+// Hat switch value for the joystick: 0 = up, then clockwise in 45 degree steps, 8 = centered.
+// A joystick can't press opposite switches together, but if a worn one does they cancel out.
 static inline uint8_t padHat(PadState s) {
   int x = (int)padHas(s, PAD_RIGHT) - (int)padHas(s, PAD_LEFT);
   int y = (int)padHas(s, PAD_DOWN) - (int)padHas(s, PAD_UP);

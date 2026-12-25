@@ -30,7 +30,7 @@ g++ -std=c++17 -Wall -Wextra -I../../firmware/PiKO test.cpp -o test && ./test
 
 ## Firmware
 
-- **Inputs:** 13 GPIOs with pull-ups (`PAD_PINS` in `config.h`), read together with `gpio_get_all()` on every loop pass. The debounce is eager: a change goes out the moment it is seen, then that input ignores changes for 5 ms. Opposite lever directions cancel out (only possible with a worn lever).
+- **Inputs:** 13 GPIOs with pull-ups (`PAD_PINS` in `config.h`), read together with `gpio_get_all()` on every loop pass. The debounce is eager: a change goes out the moment it is seen, then that input ignores changes for 5 ms. Opposite joystick directions cancel out (only possible with a worn joystick).
 - **Start-up:** buttons are read 10 ms after the pull-ups come on. Start reboots into the UF2 bootloader. Top left / bottom left pick XInput / Switch HID and save it (EEPROM bytes 0-1, written only when it changes). Select starts Bluetooth at once.
 - **USB:** the core starts TinyUSB with a CDC serial port before `setup()`. `usbPadBegin()` detaches, calls `clearConfiguration()` (drops CDC and resets the device descriptor to class 0), sets IDs and strings, adds the one interface and reattaches.
   - Switch HID: `Adafruit_USBD_HID` with the HORI Pokken Tournament report descriptor and IDs (0F0D:0092), 1 ms poll, IN + OUT endpoints. 8-byte report: 16 buttons, hat, four centered sticks, vendor byte.
@@ -43,5 +43,5 @@ g++ -std=c++17 -Wall -Wextra -I../../firmware/PiKO test.cpp -o test && ./test
 ## Status
 
 - Compiles (2026-12-21, Arduino-Pico 6.4.0): 473 KB flash, 96 KB RAM. Host test passes.
-- Runs on a Pico 2 W (2026-12-24): enumerates on Linux in Switch HID mode, all 12 inputs show up in jstest as listed in [wiring.md](wiring.md#testing), and the wired lever's four directions are right.
+- Runs on a Pico 2 W (2026-12-24): enumerates on Linux in Switch HID mode, all 12 inputs show up in jstest as listed in [wiring.md](wiring.md#testing), and the wired joystick's four directions are right.
 - Still to check: XInput mode on Windows and Linux; Switch HID mode on Windows and a Switch; Bluetooth pairing and reconnecting on Windows, Android and Linux; that the HORI descriptor's OUT endpoint is happy without answering.

@@ -1,6 +1,6 @@
 // PiKO: arcade stick controller firmware for the Raspberry Pi Pico 2 W.
 //
-// Reads the lever and buttons (each a switch to GND) and sends them as a USB gamepad, either
+// Reads the joystick and buttons (each a switch to GND) and sends them as a USB gamepad, either
 // Switch-layout HID or XInput, or as a Bluetooth LE gamepad when no computer or console answers
 // on USB. See README.md for the modes and docs/wiring.md for the pins.
 #include <Arduino.h>
