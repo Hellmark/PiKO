@@ -2,7 +2,7 @@
 
 A 3D-printed case for a Sanwa JLF lever, eight Happ-style 28 mm screw-in buttons (six in two rows, Start and Select), the Pico 2 W and a USB-C breakout board. It is one open-top body with a sloped wrist rest at the front, and a separate dark top panel screwed onto it. At 248 × 210 × 61 mm the body fits a 256 × 256 mm bed in one piece. The look follows danik's "6-Button Arcade Controller" on MakerWorld; the geometry is drawn from scratch.
 
-**Not printed yet.** Several sizes are taken from data sheets or photos rather than the real parts: see [Check before printing](#check-before-printing).
+**Both parts are printed** (2026-12-22). The USB-C breakout's mounting sizes still come from a photo rather than the real part: see [Check before printing](#check-before-printing).
 
 ![The case](case.png)
 
@@ -77,7 +77,6 @@ The panel rests on a 5 mm ledge around the inside of the wall top, and on seven 
 
 | What | Why | Parameter |
 | --- | --- | --- |
-| The Happ nut, across its widest point | The 40 mm button spacing assumes a 38 mm nut | `pitch` |
 | The USB-C breakout | Measured from a photo: holes 17 mm apart and 3.3 mm from the connector edge, connector center 3.2 mm above the board's underside. The board's listed size, 21.6 × 12.8 mm, fits. | `usb_hole_sp`, `usb_hole_in`, `usb_c` |
 
 Already checked against real parts (2026-12-22):
@@ -85,6 +84,8 @@ Already checked against real parts (2026-12-22):
 | What | Measured | In the case | Parameter |
 | --- | --- | --- | --- |
 | The JLF plate's screw holes | 82 × 40 mm center to center, slots 8 × 5.5 mm with the long way along the 82 mm side | 84 × 40 mm, within the slots' travel | `jlf_hx`, `jlf_hy` |
+| The Happ nut | 35 mm across | 40 mm button spacing, 5 mm between nuts | `pitch` |
+| The Happ button's threaded barrel | 27.65 mm | 28 mm holes | `btn_d` |
 | Button depth, microswitch and wires included | About 54 mm from the panel's top surface | 58 mm down to the floor, 4 mm to spare | `H` |
 
 ## Parameters

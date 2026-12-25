@@ -4,6 +4,8 @@
 
 The firmware runs on a Pico 2 W for the first time: Linux sees it as a Switch-layout gamepad, and all twelve inputs, then the wired lever, show up where they should. docs/wiring.md now covers what came up while wiring it: which microswitch terminal is which, the lever's five pins and how to find them on a different lever, how to group the nine ground wires, what each input shows in jstest, and what the common wiring faults look like.
 
+The case README now says both parts are printed, and lists the Happ button's measured sizes: the nut is 35 mm across, which leaves 5 mm between nuts at the 40 mm spacing, and the 27.65 mm barrel goes in the 28 mm holes. Only the USB-C breakout's hole positions and connector height are left to measure.
+
 ## 2026-12-22
 
 Two of the case's open measurements are checked against real parts, and neither changes the model. The JLF plate's screw holes are 82 × 40 mm apart, and their 8 × 5.5 mm slots take up the difference to the case's 84 × 40 mm. The buttons reach about 54 mm below the panel's top surface with switches and wires on, and the case has 58 mm. The Happ nut and the USB-C breakout's hole positions and connector height still need measuring; the breakout's listed board size of 21.6 × 12.8 mm fits.
