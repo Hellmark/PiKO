@@ -6,6 +6,8 @@ The firmware runs on a Pico 2 W for the first time: Linux sees it as a Switch-la
 
 The case README now says both parts are printed, and lists the Happ button's measured sizes: the nut is 35 mm across, which leaves 5 mm between nuts at the 40 mm spacing, and the 27.65 mm barrel goes in the 28 mm holes. Only the USB-C breakout's hole positions and connector height are left to measure.
 
+The case's middle left screw post has a flat on the side facing the lever, because the JLF's body ran into it on the first print. The screw stays where it was, with the flat 4 mm from its center (`post_flat`), and the post still prints without supports. The panel is unchanged, so panels already printed still fit.
+
 ## 2026-12-22
 
 Two of the case's open measurements are checked against real parts, and neither changes the model. The JLF plate's screw holes are 82 × 40 mm apart, and their 8 × 5.5 mm slots take up the difference to the case's 84 × 40 mm. The buttons reach about 54 mm below the panel's top surface with switches and wires on, and the case has 58 mm. The Happ nut and the USB-C breakout's hole positions and connector height still need measuring; the breakout's listed board size of 21.6 × 12.8 mm fits.

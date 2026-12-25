@@ -49,7 +49,7 @@ The six action buttons follow a curved two-row layout like a Vewlix. The left co
 
 The JLF mounting plate is turned with its long side front to back, so the lever can sit closer to the left edge. A JLF mounts through 5 mm at most, so the panel's underside is recessed to 4 mm where the plate goes.
 
-The panel rests on a 5 mm ledge around the inside of the wall top, and on seven screw posts. A wall ties the middle front post to the slope, so it isn't left standing on its own.
+The panel rests on a 5 mm ledge around the inside of the wall top, and on seven screw posts. A wall ties the middle front post to the slope, so it isn't left standing on its own. The middle left post (12, 131) has a flat on the lever side, 4 mm from the screw's center, so the JLF's body clears it.
 
 ## Hardware
 
@@ -84,6 +84,7 @@ Already checked against real parts (2026-12-22):
 | What | Measured | In the case | Parameter |
 | --- | --- | --- | --- |
 | The JLF plate's screw holes | 82 × 40 mm center to center, slots 8 × 5.5 mm with the long way along the 82 mm side | 84 × 40 mm, within the slots' travel | `jlf_hx`, `jlf_hy` |
+| The JLF's body | Reaches 6 mm past its plate's left edge, to about x 17.5 | Flat on the middle left post at x 16 | `post_flat` |
 | The Happ nut | 35 mm across | 40 mm button spacing, 5 mm between nuts | `pitch` |
 | The Happ button's threaded barrel | 27.65 mm | 28 mm holes | `btn_d` |
 | Button depth, microswitch and wires included | About 54 mm from the panel's top surface | 58 mm down to the floor, 4 mm to spare | `H` |
@@ -104,6 +105,7 @@ Open `PiKO_case.sc` in SolidCraft, change a parameter and export again. The ones
 | `btn_d` | 28 mm | Button holes |
 | `edge_r`, `panel_r` | 4, 2 mm | Round-over on the body's top edges and the panel's top edge |
 | `rib_t` | 6 mm | The wall tying the middle front post to the slope |
+| `post_flat` | 4 mm | From the middle left screw's center to the flat that clears the lever body |
 | `usb_x`, `pico_x`, `pico_y` | 200, 198, 175 mm | Where the USB-C breakout and the Pico sit |
 
 Checked in SolidCraft (2026-12-21):
@@ -111,3 +113,5 @@ Checked in SolidCraft (2026-12-21):
 - The body and panel don't overlap.
 - The model rebuilds with no failing features at `H` 60, `panel_t` 8, `pitch` 39, `edge_r` 3, `slope_run` 62 and `usb_x` 190.
 - Both STLs are closed meshes that lie flat on the bed.
+
+Checked again after adding the flat (2026-12-24): the screw holes haven't moved, the body and panel don't overlap, the model rebuilds at `H` 60, `scr_ly` 125 and `post_flat` 5, and the new body STL is closed. A body printed before then needs the middle left post trimmed by about 5.5 mm on the lever side.
