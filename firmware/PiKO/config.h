@@ -30,3 +30,4 @@ static const PadBit HOLD_BLUETOOTH = PAD_SELECT;  // Bluetooth this time, even w
 static const PadBit HOLD_BOOTLOADER = PAD_START;  // USB drive for a firmware update (UF2)
 
 #define PIKO_NAME "PiKO"
+#define PIKO_MAKER "Hellmark"                  // manufacturer name over USB and Bluetooth

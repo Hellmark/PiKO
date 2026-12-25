@@ -159,7 +159,7 @@ void usbPadBegin(UsbMode mode) {
   usbMode = mode;
   TinyUSBDevice.detach();
   TinyUSBDevice.clearConfiguration();          // drops the serial port
-  TinyUSBDevice.setManufacturerDescriptor(PIKO_NAME);
+  TinyUSBDevice.setManufacturerDescriptor(PIKO_MAKER);
   TinyUSBDevice.setProductDescriptor(PIKO_NAME " Arcade Stick");
   if (mode == USB_XINPUT) {
     TinyUSBDevice.setID(0x045E, 0x028E);       // Microsoft Xbox 360 wired controller

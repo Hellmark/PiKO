@@ -159,7 +159,7 @@ void blePadBegin() {
   att_server_init(att_db_util_get_address(), nullptr, nullptr);
   battery_service_server_init(100);            // USB powered: always "full"
   device_information_service_server_init();
-  device_information_service_server_set_manufacturer_name(PIKO_NAME);
+  device_information_service_server_set_manufacturer_name(PIKO_MAKER);
   device_information_service_server_set_model_number(PIKO_NAME " Arcade Stick");
   hids_device_init_with_storage(0, REPORT_MAP, sizeof(REPORT_MAP), 1, reportStorage);
 

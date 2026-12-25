@@ -141,7 +141,7 @@ Over Bluetooth, jstest shows:
 | Bottom left / middle / right | buttons 0 / 1 / 9 |
 | Select / Start | buttons 10 / 11 |
 
-In the default USB mode `lsusb` lists PiKO as `0f0d:0092 Hori Co., Ltd PiKO Arcade Stick`. That is expected: it uses the USB IDs of a HORI pad that the Switch accepts, and `lsusb` looks the maker up by ID.
+In the default USB mode `lsusb` lists PiKO as `0f0d:0092 Hori Co., Ltd PiKO Arcade Stick`. That is expected: it uses the USB IDs of a HORI pad that the Switch accepts, and `lsusb` looks the maker up by ID. The kernel log and other programs that read the name from PiKO itself show Hellmark.
 
 | Problem | Likely cause |
 | --- | --- |
